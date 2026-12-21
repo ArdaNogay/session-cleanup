@@ -1,57 +1,62 @@
+**English** · [Türkçe](README.tr.md)
+
 # session-cleanup
 
-Yapay zekâ ajanlarıyla çalışırken geride kalan geçici dosyaları ve debug kodlarını bulan, onayını alıp toparlayan bir beceri (skill).
+A skill for AI agents that finds the temporary files and debug code left behind by a session and cleans them up once you approve.
 
-Bir ajanla kod yazarken ya da araştırma yaparken deneme betikleri, loglar, indirilen PDF'ler, eski taslaklar ve unutulmuş `console.log` satırları birikir. Her oturumun sonunda bunları tek tek tarif etmek yerine "temizlik yap" demen yeterli.
+When you code or do research with an agent, throwaway scripts, logs, downloaded PDFs, old drafts and forgotten `console.log` lines pile up. Instead of spelling them out at the end of every session, just say "clean up the session".
 
-## Ne yapar?
-1. Oturumdan neyin kalması gerektiğini belirler: kod, rapor, veri.
-2. Geçici dosyaları, yedekleri, ara verileri ve debug kodlarını arar.
-3. Bulduklarını nedenleriyle birlikte numaralı bir liste halinde gösterir.
-4. Yalnızca onayladıklarını temizler ve sonucu özetler.
+## What it does
+1. Works out what has to stay: code, reports, data.
+2. Looks for temporary files, backups, intermediate data and debug code.
+3. Shows what it found as a numbered list, with a reason for each item.
+4. Cleans up only what you approve and sums up the result.
 
-Örnek liste:
+Example list:
 
 ```
-Silinecek
-  1. debug_api.py          2 KB    tek seferlik deneme betiği
-  2. .scratch/makale.pdf   4 MB    kaynakçada bağlantısı var
+To remove
+  1. debug_api.py          2 KB    one-off test script
+  2. .scratch/paper.pdf    4 MB    its link is in the references
 
-Kod içi temizlik
-  3. src/api.ts:42                 debug için eklenen console.log
+Code cleanup
+  3. src/api.ts:42                 console.log added for debugging
 
-Emin değilim
-  4. notlar.md             1 KB    kimin oluşturduğu belli değil
+Not sure
+  4. notes.md              1 KB    unclear who created it
 ```
 
-## Güvenlik kuralları
-Bunlar ajana verilen talimatlardır, teknik bir kilit değildir. Onaylamadan önce listeyi oku.
+The skill is written in English, but the agent is told to answer in your language.
 
-- Sen listeyi onaylamadan hiçbir şey silinmez.
-- Dosyalar kalıcı silinmez, çöpe taşınır.
-- Kaynağı belirsiz dosyalar ayrı listelenir, sen seçmedikçe kalır.
-- `.env` dosyalarına, anahtarlara, veritabanlarına ve ayarlara dokunulmaz.
-- Commit edilmemiş işini silebilecek git komutları kullanılmaz.
+## Safety rules
+These are instructions to the agent, not a technical lock. Read the list before you approve it.
 
-## Kurulum
-**Claude Code** (macOS ve Linux):
+- Nothing is removed until you approve the list.
+- Files go to the trash; they are not permanently deleted.
+- Files of uncertain origin are listed separately and stay unless you pick them.
+- `.env` files, keys, databases and settings are left alone.
+- Git commands that could wipe out uncommitted work are not used.
+
+## Installation
+**Claude Code** (macOS and Linux):
 
 ```bash
 git clone https://github.com/ArdaNogay/session-cleanup.git ~/.claude/skills/session-cleanup
 ```
 
-Yeni bir oturum aç ve iş bitince "temizlik yap" de ya da `/session-cleanup` yaz.
+Start a new session. When the work is done, say "clean up the session" or type `/session-cleanup`.
 
-Güncellemek için:
+To update:
 
 ```bash
 git -C ~/.claude/skills/session-cleanup pull
 ```
 
-**Codex, OpenCode, Gemini CLI ve diğerleri:** Beceri, araca özel bir komuta bağlı değildir. Kurulum adımları [KULLANIM.md](KULLANIM.md) dosyasında.
+**Codex, OpenCode, Gemini CLI and others:** The skill does not depend on any tool-specific command. See [USAGE.md](USAGE.md) for the steps.
 
-Ajanın temizliği sen istemeden önermesi için [kalıcı kuralı](KULLANIM.md#2-kalıcı-kuralı-ekle-önerilir) da ekle.
+To have the agent suggest a cleanup without being asked, also add the [standing rule](USAGE.md#2-add-the-standing-rule-recommended).
 
-## Dosyalar
-- [SKILL.md](SKILL.md): ajanın okuduğu talimatlar
-- [KULLANIM.md](KULLANIM.md): kurulum, kullanım ve geri alma rehberi
+## Files
+- [SKILL.md](SKILL.md): the instructions the agent reads
+- [USAGE.md](USAGE.md): how to install, use and undo
+- [README.tr.md](README.tr.md) and [KULLANIM.md](KULLANIM.md): the same documents in Turkish

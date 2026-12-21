@@ -1,9 +1,11 @@
+[English](USAGE.md) · **Türkçe**
+
 # session-cleanup nasıl kullanılır
 
 Bu beceri, bir ajan oturumunda oluşan geçici dosyaları ve debug kodlarını listeler, onayladıklarını çöpe taşır.
 
 ## 1. Kur (bir kere)
-Claude Code için en kısa yol [README](README.md#kurulum)'deki tek satırlık komuttur. Elle kurmak istersen `SKILL.md` dosyasını `session-cleanup` adlı bir klasöre koy ve klasörü aracın beceri dizinine kopyala.
+Claude Code için en kısa yol [README](README.tr.md#kurulum)'deki tek satırlık komuttur. Elle kurmak istersen `SKILL.md` dosyasını `session-cleanup` adlı bir klasöre koy ve klasörü aracın beceri dizinine kopyala.
 
 - **Claude Code, tüm projeler:** `~/.claude/skills/session-cleanup/SKILL.md`
 - **Claude Code, tek proje:** `<proje>/.claude/skills/session-cleanup/SKILL.md`
@@ -36,7 +38,7 @@ Ajan bu kuralı ara sıra atlayabilir. O zaman "temizlik yap" demen yeterli.
 ## 3. Kullan
 "temizlik yap", "oturumu toparla" ya da "rapor hazır, gerisini sil" de. Claude Code'da `/session-cleanup` da yazabilirsin.
 
-Ajan dört gruplu, numaralı bir liste gösterir:
+Ajan en fazla dört gruplu, numaralı bir liste gösterir:
 
 1. **Silinecek:** Bu oturumda oluştuğu kesin olan artıklar.
 2. **Kod içi temizlik:** Debug satırları ve yoruma alınmış kod gibi kalıntılar.
