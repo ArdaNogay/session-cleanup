@@ -1,6 +1,6 @@
 ---
 name: session-cleanup
-description: Finds the temporary, downloaded, intermediate and backup files and the leftover debug code created during an agent session (coding, research, reports, data work), lists them, and cleans up only what the user approves, in a recoverable way. Use when the user says "clean up", "clean up the session", "wrap up the session", "remove the temp files", "temizlik yap", "gereksiz dosyaları temizle", "oturumu toparla" or "rapor hazır, gerisini sil", or the same in any other language. Also use it to suggest cleanup candidates, unasked, when finished work has left temporary files behind. Do not use it to build an app's data-cleaning feature, to free up disk space, or for general refactoring.
+description: Finds the temporary, downloaded, intermediate and backup files and the leftover debug code created during an agent session (coding, research, reports, data work), lists them, and cleans up only what the user approves, in a recoverable way. Use when the user says "clean up", "clean up the session", "wrap up the session", "remove the temp files", "temizlik yap", "gereksiz dosyaları temizle", "oturumu toparla" or "rapor hazır, gerisini sil", or the same in any other language. Also use it to suggest cleanup candidates, unasked, when finished work has left temporary files behind. Also use it when a cloud session worked on files on the user's own computer through a remote connection. Do not use it to build an app's data-cleaning feature, to free up disk space, or for general refactoring.
 ---
 
 # Session cleanup
@@ -33,13 +33,30 @@ If the user did not ask for a cleanup, only suggest one: state the candidates yo
 - For research, if the URL of a download you used is missing from the references, suggest adding it before the file is removed. If the URL is unknown, put the file in "Not sure".
 
 ## 2. Draw the boundary of the session
-Set the working root: the root of the git repository, or the research folder. Do not go outside it. The only exception is files you created in this session in the system's temporary directory.
+Set the working root: the root of the git repository, or the research folder. Do not go outside it. The only exceptions are files you created in this session in the system's temporary directory, and, in a remote session, the files in your record of what you created on the user's computer (see "Working on the user's computer from the cloud").
 
 What counts as proof:
 - In this conversation you created or downloaded the file, or a command you ran produced it.
 - The user said the file belongs to this session.
 
 What is **not** proof on its own: being untracked in git, being uncommitted, having a recent modification date, having a temporary-looking name. Such files may belong to the user or to another agent working in parallel. If the conversation was summarized and you no longer remember what you created, do not guess.
+
+## Working on the user's computer from the cloud
+This applies when you run in the cloud but also reach the user's own computer through a remote connection. There are then two machines, and each can hold leftovers. Follow these rules from the first file you create there, not only at cleanup time.
+
+**While working**
+- Know which machine each command runs on. The same path can exist on both. If you are not sure, check the host name and home directory first.
+- Keep a record of every file, folder and process you create or download on the user's computer: full absolute path and purpose. After a long conversation this record is your only proof.
+- Put temporary files there in the project's `.scratch/`. If there is no project, use one folder, `~/.scratch/<short-task-name>/`. Do not scatter files over the Desktop, Downloads or the home folder.
+- Create temporary files in the cloud when they do not need to be on the user's computer.
+
+**When cleaning up**
+- List the two machines separately and label them "Your computer" and "Cloud". Put the user's computer first: those files stay until someone removes them.
+- Before listing a file on the user's computer, confirm over the connection that it still exists, and note its size.
+- Files copied from the user's computer to the cloud are copies. Approval to remove a copy never covers the original.
+- Before removing a cloud file, make sure any final output has reached the user or been pushed.
+- On the user's computer, run the trash command on that computer. Approval for one machine does not cover the other.
+- If the connection is lost or refused, do not claim that anything there was cleaned up. Give the user the full paths from your record so they can remove the files themselves. Do not look for another way in.
 
 ## 3. Scan
 With git:
@@ -88,6 +105,8 @@ Number the items, give each a short reason, and skip empty groups:
 2. **Code cleanup:** `file:line`, what will be removed
 3. **Processes and git items:** PID and port, stash, branch or container
 4. **Not sure:** path, what is uncertain
+
+In a remote session, show these groups separately for each machine.
 
 State the total size and ask: **apply group 1 and the code cleanup / pick by number / code only / cancel.** Items in groups 3 and 4 are acted on only if the user explicitly picks them.
 
