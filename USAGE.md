@@ -38,12 +38,13 @@ The agent may occasionally skip this rule. If it does, just say "clean up the se
 ## 3. Use
 Say "clean up the session", "remove the temp files" or "wrap up the session". In Claude Code you can also type `/session-cleanup`.
 
-The agent shows a numbered list with up to four groups:
+The agent shows a numbered list with up to five groups:
 
 1. **To remove:** Leftovers that were definitely created in this session.
 2. **Code cleanup:** Debug lines, commented-out code and similar.
-3. **Processes and git items:** Servers still running, stashes, experimental branches.
+3. **Processes and git items:** Servers still running, stashes, worktrees, experimental branches.
 4. **Not sure:** Items whose owner or purpose is unclear.
+5. **From earlier sessions:** Folders left in `.scratch/` by earlier work, with their date and task.
 
 Example replies:
 - "apply": Handles group 1 and the code cleanup.
@@ -51,12 +52,12 @@ Example replies:
 - "code only": Leaves the files alone.
 - "cancel": Does nothing.
 
-Items in groups 3 and 4 stay as they are unless you give their numbers.
+Items in groups 3, 4 and 5 stay as they are unless you give their numbers.
 
 ## 4. Undo
 Files go to the system trash or, if there is no trash command, to the project's `.session-trash/` folder. You can restore them from there. The agent never empties the trash; disk space is freed when you empty it.
 
 ## 5. Tips
 - Run the cleanup right before you commit.
-- Ask for it in the session that did the work. A new session cannot know who created which file and will put most of them in "Not sure".
+- Ask for it in the session that did the work. A new session knows only what the `SESSION.md` record in each `.scratch/` task folder says; files without a record end up in "Not sure".
 - If a folder should always stay, say so in your instruction file: "Do not touch the `data/raw/` folder."

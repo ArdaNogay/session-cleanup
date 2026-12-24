@@ -38,12 +38,13 @@ Ajan bu kuralı ara sıra atlayabilir. O zaman "temizlik yap" demen yeterli.
 ## 3. Kullan
 "temizlik yap", "oturumu toparla" ya da "rapor hazır, gerisini sil" de. Claude Code'da `/session-cleanup` da yazabilirsin.
 
-Ajan en fazla dört gruplu, numaralı bir liste gösterir:
+Ajan en fazla beş gruplu, numaralı bir liste gösterir:
 
 1. **Silinecek:** Bu oturumda oluştuğu kesin olan artıklar.
 2. **Kod içi temizlik:** Debug satırları ve yoruma alınmış kod gibi kalıntılar.
-3. **Süreçler ve git kalemleri:** Açık kalan sunucular, stash'ler, deneme dalları.
+3. **Süreçler ve git kalemleri:** Açık kalan sunucular, stash'ler, worktree'ler, deneme dalları.
 4. **Emin değilim:** Kime ait olduğu ya da gerekip gerekmediği belirsiz olanlar.
+5. **Önceki oturumlardan:** Eski işlerin `.scratch/` içinde bıraktığı klasörler, tarihi ve işin adıyla.
 
 Yanıt örnekleri:
 - "uygula": 1. grubu ve kod temizliğini yapar.
@@ -51,12 +52,12 @@ Yanıt örnekleri:
 - "yalnızca kod": Dosyalara dokunmaz.
 - "vazgeç": Hiçbir şey yapmaz.
 
-3. ve 4. gruptakiler, sen numarasını söylemedikçe olduğu gibi kalır.
+3., 4. ve 5. gruptakiler, sen numarasını söylemedikçe olduğu gibi kalır.
 
 ## 4. Geri al
 Dosyalar sistem çöpüne, çöp komutu yoksa projedeki `.session-trash/` klasörüne gider. Oradan geri alabilirsin. Çöpü ajan boşaltmaz; disk alanı sen boşaltınca açılır.
 
 ## 5. İpuçları
 - Temizliği commit'ten hemen önce yaptır.
-- Temizliği işi yapan oturumda iste. Yeni bir oturum hangi dosyayı kimin oluşturduğunu bilemez ve çoğunu "Emin değilim" grubuna koyar.
+- Temizliği işi yapan oturumda iste. Yeni bir oturum yalnızca `.scratch/` içindeki iş klasörlerinin `SESSION.md` kaydında yazanı bilir; kaydı olmayan dosyalar "Emin değilim" grubuna düşer.
 - Hep kalmasını istediğin klasörü talimat dosyana yaz: "`veri/ham/` klasörüne dokunma."
